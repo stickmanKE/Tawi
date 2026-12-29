@@ -56,3 +56,10 @@ main{max-width:640px;margin:0 auto;padding:56px 18px 80px}
 @media (min-width:900px){main{padding-top:88px}}
 .avatar{margin:0 0 20px;border:1px solid var(--line)}
 .thumb{--img-radius:10px;border:1px solid var(--line)}
+/* portfolio */
+:root{--btn-ink:var(--bg);--edge:var(--line);--radius:14px;--muted:#9c958a}
+.act,.fab,.filters button{border-radius:99px;font-weight:500}
+.sec{font:500 32px/1.1 var(--serif)}.pname{font-weight:500;font-size:23px}.srow h3{font:500 21px/1.2 var(--serif)}
+.price{color:var(--accent)}.cover b{font-weight:500}.sheet h2{font-weight:500;font-size:40px}.sheet h3{font-weight:500;font-size:21px}
+.quote{padding:18px;max-width:none;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.quote blockquote{font-size:20px}
+@media (min-width:900px){.wide .logo{font-size:52px}}

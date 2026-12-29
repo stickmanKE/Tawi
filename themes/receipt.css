@@ -105,3 +105,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @media (max-width:520px){.logo{font-size:38px}.stamp{top:10px;right:6px;width:62px;height:62px;font-size:7.5px}.stamp b{font-size:11px}}
 .avatar{width:88px;height:88px;border-radius:0;padding:3px;border:2px dashed var(--ink);background:none;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
 .thumb{width:calc(100% - 24px);margin-left:24px;border-radius:0;border:1px dashed var(--muted);background:none;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply}
+/* a long portfolio slip hangs straight: a tilt that suits a short one drifts off a phone screen */
+.wide .card{transform:none}
+/* the stamp sits in the free corner beside the picture, never on the name */
+@media (min-width:521px){.stamp{top:16px;right:14px;width:80px;height:80px;font-size:9px}.stamp b{font-size:13px}}
+/* portfolio: line items on the slip, and on desktop a slip beside a full-width invoice */
+:root{--btn-ink:var(--paper);--edge:rgba(27,33,29,.35);--radius:2px;--hl-ink:#1b211d}
+.sheet{background:var(--paper)}.sheet .close{background:var(--paper)}
+.sec{font-weight:800;font-size:26px;letter-spacing:-.02em}
+.act.main,.fab{box-shadow:3px 3px 0 var(--terra)}.fab{box-shadow:3px 3px 0 var(--terra),0 8px 24px rgba(0,0,0,.32)}
+.pname{font-weight:700}.pgo{color:var(--teal)}
+.sdots{border-bottom:2px dotted var(--muted);transform:translateY(-4px)}.svc{border:0;padding:8px 0}
+.quote blockquote{font:500 14px/1.55 var(--mono)}
+.sheet h2{font-weight:800;letter-spacing:-.02em}
+@media (min-width:900px){
+  .wide .card{gap:36px;padding:0;background:none;box-shadow:none;transform:none}
+  .wide .card::before,.wide .card::after{display:none}
+  .wide .side,.wide .body{background:var(--paper);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+  .wide .side{padding:30px 24px;transform:rotate(-.6deg)}
+  .wide .body{position:relative;padding:36px 36px 0}
+  .wide .side::before,.wide .body::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;transform:scaleY(-1);
+    background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px}
+  .wide .tearwrap{margin:26px -36px 0}
+  .wide .logo{font-size:46px}
+}
+.avail{justify-content:center}

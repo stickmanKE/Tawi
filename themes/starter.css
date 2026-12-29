@@ -43,3 +43,8 @@ main{max-width:460px;margin:0 auto;padding:48px 16px 72px}
 .foot{text-align:center;margin-top:26px;font-size:12px;color:var(--muted)}
 .avatar{border:3px solid var(--ink)}
 .thumb{--img-radius:10px}
+/* portfolio blocks come styled from core.css. Tokens you can set: --radius --edge --btn-ink --hl-ink
+   Hooks: .avail .acts .act(.main) .fab  .sec  .filters .work .proj(.cover .pname .pd .pgo)
+          .svc(.srow .price)  .quote  .sheet(.case|.share)   .wide = page has projects, .side/.body = its columns */
+@media (min-width:900px){.wide main{padding-top:56px}.wide .card{padding:40px}}
+.avail{justify-content:center}

@@ -40,3 +40,12 @@ main{max-width:640px;margin:0 auto;padding:40px 16px 80px}
 @media (min-width:900px){main{padding-top:80px}.logo{font-size:38px}}
 .avatar{margin:0 0 16px;border-radius:0;border:1px solid var(--ink);filter:grayscale(1) sepia(1) hue-rotate(105deg) saturate(2.4)}
 .thumb{width:calc(100% - 26px);margin-left:26px;border-radius:0;border:1px solid var(--muted);filter:grayscale(1) sepia(1) hue-rotate(105deg) saturate(2)}
+/* portfolio */
+:root{--btn-ink:var(--bg);--edge:var(--muted);--radius:0px;--hl-ink:var(--ink);--muted:#54a892}
+.sec{font-size:17px;font-weight:800}.sec::before{content:"$ ls ";color:var(--muted);font-weight:400}
+.pname{font-size:16px}.cover b{font-weight:800}
+.filters button::before{content:"--"}
+.price{color:var(--accent)}.sdots{border-bottom:1px dotted var(--muted);transform:translateY(-4px)}
+.quote{border-left:0}.quote blockquote{font-size:14px;font-weight:400}.quote blockquote::before{content:"# "}.quote blockquote::after{content:""}
+.sheet h2{font-size:24px}.sheet h2::before{content:"> "}.sheet .close{border-radius:0}
+@media (min-width:900px){.wide .card{padding:36px 32px}.wide .logo{font-size:30px}}

@@ -1,9 +1,19 @@
 # Tawi
 
-**Tawi** (Swahili for "branch") is a small, build-free link tree you can make your own. Plain HTML, CSS and JavaScript: no npm, no framework.
+**Tawi** (Swahili for "branch") is a small, build-free link page and portfolio you can make your own. Plain HTML, CSS and JavaScript: no npm, no framework.
 Content lives in one file, the look lives in swappable theme files. Built for freelancers, gig workers and small businesses.
 
 ![All five themes](docs/screenshots/all-themes.png)
+
+## What you get
+
+- **Work:** a project gallery with filters. Each project can open as a case study with its own address, or go straight to a link.
+- **Reasons to hire you:** services with prices, testimonials and an availability badge.
+- **Easy contact:** a "Hire me" button that stays in view, and a form that writes the WhatsApp or email message, including the kind of work and budget.
+- **Easy sharing:** a share picture for WhatsApp and social media, a "Save contact" button and a QR code.
+- **A setup page:** `setup.html` is a form with a live preview, so nobody has to edit code.
+
+Every part is optional. Leave it out of the config and it isn't on the page. A config from an earlier version of Tawi still works, and looks the same.
 
 ## Themes
 
@@ -23,13 +33,20 @@ The receipt theme also has a tear-off contact strip. Drag or tap it and a contac
 
 <p align="center"><img src="docs/screenshots/receipt-contact.png" width="300" alt="receipt contact stub"></p>
 
+The setup page:
+
+<p align="center"><img src="docs/screenshots/setup.png" width="700" alt="setup page with live preview"></p>
+
 Full-page captures: [receipt](docs/screenshots/receipt-full.png) · [terminal](docs/screenshots/terminal-full.png) · [dark](docs/screenshots/dark-full.png) · [library](docs/screenshots/library-full.png) · [starter](docs/screenshots/starter-full.png)
 
 ```
-index.html      thin shell (edit the <title> and share-preview tags by hand)
-config.js       ALL your content: name, links, socials, contact. Start here.
+index.html      thin shell with the title and share preview
+setup.html      a form with a live preview that writes config.js and index.html for you
+config.js       ALL your content: name, work, services, links, contact
 core.css        shared mechanics (animation, tear strip, form basics). Rarely edited.
 app.js          builds the page from config.js. No need to edit.
+samples/        three made-up profiles to start from: designer, photographer, developer
+vendor/         QR code generator by Kazuhiko Arase (MIT), only loaded when someone taps Share
 assets/         your pictures (optional): profile photo, project images
 .github/workflows/pages.yml   publishes the site to a gh-pages branch automatically
 docs/           screenshots for this README (not published to your site)
@@ -42,10 +59,16 @@ themes/
 ```
 
 ## 1. Make it yours (5 minutes)
-1. Open `config.js` and replace the name, links, socials and contact details.
+**With the setup page (no code):**
+1. Open `setup.html` on your published page, for example `https://YOUR-USERNAME.github.io/tawi/setup.html`.
+2. Pick a look, start from a sample if you like, and fill in the form. Your draft stays in your browser and is not sent anywhere.
+3. Press **Download my page**. It warns you about anything still missing, then gives you a zip.
+4. Unzip it, drag everything inside into your repository (**Add file > Upload files**) and commit.
+
+**By hand:**
+1. Edit `config.js`: name, work, services, links and contact details.
 2. Set `theme:` to `"receipt"`, `"terminal"`, `"dark"`, `"library"` or `"starter"`. Preview any of them with `?theme=terminal` on the URL.
-3. Edit the `<title>` and `<meta>` tags in `index.html` so shared links look right.
-4. Put it on GitHub and publish it for free (see [Host it on GitHub Pages](#host-it-free-on-github-pages)).
+3. Edit the title, description and `og:` tags in `index.html`, or open `setup.html` and download it to have them written for you.
 
 ## 2. Create your own theme
 1. Copy `themes/starter.css` to `themes/mylook.css`.
@@ -64,10 +87,18 @@ Rules of thumb:
 | Key | What it does |
 | --- | --- |
 | `profile` | name, highlighted part of the name, owner, tagline, intro line, `avatar` (optional picture) |
+| `url` | your page's address, used by the QR code, saved contact and share picture |
+| `seo` | `title` and `description` for Google and shared links; `setup.html` copies them into `index.html` |
+| `profile.available` | `"Taking new projects"` for a green badge, or `{ label: "Booked until March", busy: true }` for amber |
+| `projects[]` | `title`, `desc`, `type` (becomes a filter), `image`, `color`, `tag`, `url`, `cta`. Add any of `client`, `role`, `problem`, `approach`, `result`, `gallery[]` and it opens as a case study. `year` shows inside it |
+| `services[]` | `title`, `price` (plain text, optional), `desc` |
+| `testimonials[]` | `quote`, `name`, `role` |
+| `headings`, `order` | rename the sections, or change the order they appear in |
 | `links[]` | `title`, `url`, `desc`, `tag` (LIVE/DEMO…), `cta` (button text), `color` (optional accent used by the dark and library themes), `image` (optional project picture) |
 | `summary[]`, `total` | optional stat rows; themes may hide them |
 | `connect.socials[]` | buttons such as GitHub, TikTok, Instagram |
-| `contact` | `whatsapp` (international format, no +), `email`, `dm` link, form wording |
+| `contact` | `whatsapp` (international format, no +), `email`, `dm` link, form wording, `button` ("Hire me"), `types[]` and `budgets[]` (choices in the form) |
+| `features.hire`, `.save`, `.share` | the main button (also floating while people scroll), save contact, and share with QR code |
 | `themes[]`, `features.picker` | `picker: true` shows a theme switcher at the bottom (handy for demos, turn it off on a real page) |
 | `features.tear` | `true` = tear-off strip reveals the form, `false` = form is just open |
 | `stamp`, `meta`, `thanks`, `footer` | flavour text that themes can show or hide |
@@ -82,14 +113,14 @@ profile: { avatar: "assets/me.jpg", ... }          // profile picture, square wo
 links: [{ title: "Mauzo", image: "assets/mauzo.png", ... }]   // project picture, 16:9 works best
 ```
 - A path that doesn't load is hidden automatically, so you never get a broken-image icon.
-- Each theme styles pictures to match: grayscale thermal print on `receipt`, green phosphor on `terminal`, sepia plates on `library`.
+- Each theme styles pictures to match: grayscale thermal print on `receipt`, green phosphor on `terminal`, sepia plates on `library`. Pictures in `projects` always keep their true colours, so clients see your real work.
 - Keep each file under about 200 KB (resize before uploading) so the page stays fast on mobile data.
 
 ## Host it free on GitHub Pages
 No domain, no server, no new repo per page. One repository holds your page, and a small workflow publishes only the website files to a `gh-pages` branch.
 
 1. Click **Use this template > Create a new repository** (make it public). The repo name becomes part of your address, so `tawi` gives you `https://YOUR-USERNAME.github.io/tawi/`.
-2. Open `config.js` in GitHub (pencil icon), put in your own name, links and WhatsApp number, and commit. Set `features.picker` to `false`.
+2. Leave the content for now. Once the page is live, `setup.html` helps you fill it in.
 3. Open the **Actions** tab (click enable if it asks). **Publish to gh-pages** runs on every commit and creates the `gh-pages` branch in about 30 seconds.
 4. Go to **Settings > Pages**, set Source to **Deploy from a branch**, choose `gh-pages` and `/ (root)`, and save.
 5. In about a minute your page is live. Every later commit to `main` republishes it automatically.
@@ -105,6 +136,7 @@ Use the `CNAME` file rather than typing the domain only in settings: the workflo
 Vercel and Netlify also work: import the repo, no build command, output directory is the repo root.
 
 ## Notes
-- Link previews (WhatsApp, X, etc.) read `index.html` only, so set the `og:` tags there.
+- Link previews (WhatsApp, X, etc.) read `index.html` only. `setup.html` writes those tags and draws `assets/share.png` once you give it your page's address.
+- If you don't want `setup.html` on your live page, delete its line from `.github/workflows/pages.yml`.
 - Themes load Google Fonts; swap the `@import` line for self-hosted fonts if you want zero third-party requests.
 - Free to use and modify. Credit is appreciated, not required.

@@ -15,7 +15,8 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html config.js app.js core.css themes _site/
+          cp -r index.html config.js app.js core.css themes vendor _site/
+          cp -r setup.html setup.css setup.js samples _site/   # the form that writes config.js, optional
           [ -d assets ] && cp -r assets _site/ || true
           [ -f CNAME ] && cp CNAME _site/ || true   # custom domain, optional
           touch _site/.nojekyll

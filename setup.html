@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Set up your Tawi page</title>
+<link rel="stylesheet" href="setup.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Set up your page</h1>
+  <div class="tabs" role="group" aria-label="View"><button type="button" id="see-form" aria-pressed="true">Edit</button><button type="button" id="see-page" aria-pressed="false">Preview</button></div>
+  <button type="button" class="go" id="finish">Download my page</button>
+</header>
+<div class="panes" data-view="form">
+  <form id="form" autocomplete="off"><noscript>This page needs JavaScript. You can also edit config.js by hand.</noscript></form>
+  <section class="preview" aria-label="Preview">
+    <div class="size" role="group" aria-label="Preview size"><button type="button" data-w="390" aria-pressed="true">Phone</button><button type="button" data-w="1180" aria-pressed="false">Desktop</button></div>
+    <div class="stage" id="stage"></div>
+  </section>
+</div>
+<dialog id="done" aria-labelledby="done-h"></dialog>
+<script src="config.js"></script>
+<script src="samples/designer.js"></script>
+<script src="samples/photographer.js"></script>
+<script src="samples/developer.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>
